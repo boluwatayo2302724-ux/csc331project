@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSC331 Project 2 – LLM Q&A</title>
+    <style>
+        body {font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; padding: 1rem;}
+        h1 {text-align: center;}
+        textarea {width: 100%; padding: 12px; font-size: 1rem; margin-bottom: 1rem;}
+        input[type=submit] {background:#0066cc; color:#fff; padding:10px 20px; border:none; cursor:pointer;}
+        .response {margin-top: 1.5rem; padding: 1rem; background:#f4f4f4; border:1px solid #ddd;}
+        footer {margin-top: 3rem; text-align:center; font-size:0.9rem; color:#555;}
+    </style>
+</head>
+<body>
+    <h1>CSC331 Project 2 – Ask the AI</h1>
+    <form method="POST">
+        <label for="question"><strong>Your Question:</strong></label><br>
+        <textarea id="question" name="question" rows="4" required placeholder="Type any question..."></textarea><br>
+        <input type="submit" value="Get Answer">
+    </form>
+
+    {% if answer %}
+    <div class="response">
+        <strong>Answer:</strong><br>
+        {{ answer | replace("\n", "<br>") | safe }}
+    </div>
+    {% endif %}
+
+    <footer>
+        <strong>Project by:</strong> [Your Full Name] – Matric No: [Your Matric No]<br>
+        <strong>Deployed on Render:</strong>
+        <a href="https://csc331-project2-yourname.onrender.com" target="_blank">
+            https://csc331-project2-yourname.onrender.com
+        </a>
+    </footer>
+</body>
+</html>
